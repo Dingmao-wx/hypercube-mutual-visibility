@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=30mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,65,97}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Mutual-visibility coloring of hypercubes and the Ramsey numbers of daisies}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ls}{\log^*}
+\newcommand{\ch}{\chi_\mu}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\pref}{\operatorname{pref}}
+\newcommand{\suf}{\operatorname{suf}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\sub}[2]{\binom{#1}{#2}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\title{\bfseries Mutual-visibility coloring of hypercubes\\ and the Ramsey numbers of daisies}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.6em}
+\begin{abstract}
+A vertex coloring has mutual visibility if each pair of vertices of the same color admits a shortest path whose internal vertices avoid that color. We prove that the minimum number of colors for the $n$-cube has order $\ls n$. Writing $L=\ls n$, we obtain bounds of $L-\ls L-O(1)$ and $(96+o(1))L$. The upper bound uses a binary polynomial whose restriction to the middle layer of every coordinate face of a prescribed dimension is nonconstant. Parity removes the dependence on fixed coordinates. An iterated record of binary differences provides enough independent linear constraints to choose the coefficients simultaneously. As a consequence, the two-color Ramsey number of daisies with unrestricted kernel and $r$-element petals on $2r$ points has tower height $\Theta(r)$.
+\end{abstract}
+
+\section{Introduction}
+We identify the vertices of $Q_n$ with the subsets of an ordered $n$-element set. Two vertices are adjacent if their symmetric difference has size one. A set of vertices is a \emph{mutual-visibility set} if any two of its vertices are joined by a shortest path with no internal vertex in the set. The least size of a partition into such sets is denoted by $\ch(Q_n)$. In particular, adjacent vertices may receive the same color.
+
+Axenovich and Liu \cite[Theorem 1.5]{AL} proved that $\ch(Q_n)$ tends to infinity and is $O(\log\log n)$. They used hypergraph Ramsey theory for the lower bound and the local lemma for the upper bound. We determine the order of growth. All logarithms have base two. Put $T_0=1$, $T_{i+1}=2^{T_i}$ and $\ls x=\min\{i\ge0:x\le T_i\}$ for $x\ge1$.
+
+\begin{theorem}\label{th:main}
+For $L=\ls n$ and $n\to\infty$,
+\[
+ L-\ls L-O(1)\ \le\ \ch(Q_n)\ \le\ (96+o(1))L .
+\]
+\end{theorem}
+
+We write $\sub{W}{r}$ for the family of $r$-element subsets of $W$. An \emph{$(r,m)$-daisy} has the form
+\[
+ \{K\cup D:D\in\sub{W}{r}\},\qquad K\cap W=\varnothing,\quad |W|=m.
+\]
+The kernel $K$ may be empty and has no prescribed size. Following Pudl\'ak, R\"odl and Sales \cite{PRS}, let $D_r(m;2)$ be the least $n$ such that every two-coloring of the power set of an $n$-element set contains a monochromatic $(r,m)$-daisy. The distinction between prescribed and unrestricted kernel size matters here. Sales \cite{Sales} obtained tower bounds for daisies with prescribed kernel size. We need one coloring that works against all kernels simultaneously.
+
+\begin{theorem}\label{th:daisy}
+Let $1\le r<m$ and $s=\min\{r,m-r\}$. Uniformly as $s\to\infty$,
+\[
+ \max\left\{\ls m,\bigl(\tfrac1{48}-o(1)\bigr)s\right\}
+ \ \le\ \ls D_r(m;2)\ \le\ s+\ls m+O(1).
+\]
+In particular, $\ls D_r(2r;2)=\Theta(r)$.
+\end{theorem}
+
+The lower bound for the cube needs only a limited form of homogeneity. We successively make the color independent of the last few entries of an ordered set. Each extraction costs one exponential. Repeated colors on the resulting layers then eliminate entire colors from smaller faces.
+
+For the other direction we use the layer argument of Axenovich and Liu \cite[Lemma 2.1]{AL}. The main task is to forbid monochromatic $(p,2p)$-daisies with $p=O(L)$. We first turn this into a question about the rank of parity tests. We then iterate the highest differing bit operation from the Erd\H{o}s--Hajnal stepping-up construction (see \cite{CFS}). The key is to retain a record that determines the records of all subsamples. This lets us count constraints on a fixed set of coordinates and also bound the number of different systems of constraints.
+
+\section{Extracting homogeneous layers}\label{sec:lower}
+We begin with a quantitative form of the end-homogeneity argument. A coloring with at most $q$ colors will be called a $q$-coloring. For a finite ordered set $S$ let $S^{-h}$ be the result of deleting its largest $\min(h,|S|)$ elements.
+
+\begin{lemma}\label{lem:extract}
+Let $q,D,h,M$ be positive integers with $D\le M$. Put
+\[
+ E(x)=(q+1)^{(x+3)^{D+1}},\qquad S_0=M,\qquad S_{i+1}=E(S_i).
+\]
+Every $q$-coloring $f$ of the subsets of an ordered set of size at least $S_h$ admits an $M$-element subset on which
+\[
+ |A|=|B|\le D,\quad A^{-h}=B^{-h}
+ \quad\Longrightarrow\quad f(A)=f(B).
+\]
+Moreover, $\ls S_h\le h+\ls(M+q)+O(1)$ with an absolute implicit constant.
+\end{lemma}
+\begin{proof}
+Starting with $E(x)$ points, choose $x$ points in increasing order and keep one further point $z$ beyond them. Before the first choice, partition the reservoir by singleton color and retain a largest class. At each choice take the least remaining point. For each newly formed nonempty subset $P$ of the chosen points of size at most $D-1$ containing this last point, partition the remaining reservoir according to $f(P\cup\{v\})$ and retain a largest class. Each $P$ is treated once. The number of choices and refinements is at most
+\[
+ x+1+\sum_{j=0}^{D-1}\binom{x}{j}<(x+3)^{D+1}.
+\]
+Either operation takes a reservoir of size at least $(q+1)^b$ to one of size at least $(q+1)^{b-1}$ for $b\ge1$. Thus $z$ exists.
+
+On the chosen $x$ points define $g(P)=f(P\cup\{z\})$. Whenever $1\le |A|\le D$, the last element of $A$ and $z$ survived the refinement for $A^{-1}$, so $f(A)=g(A^{-1})$. Iterate on the new coloring. Sets of equal size that become empty before the last round reach the same empty set in the same round. This proves the assertion on colors.
+
+Put $k=D+1$, $V_0=(M+q+2)^{64k^2}$ and $V_{i+1}=2^{V_i}$. We have $S_i\le V_i^{1/(2k)}$ by induction. Indeed, the initial inequality is immediate and
+\[
+ \log S_{i+1}\le 4^k\sqrt{V_i}\log(q+1)\le V_i/(2k),
+\]
+since $\sqrt{V_0}\ge 2k\,4^k\log(q+1)$. Finally $\log V_0$ is bounded by a fixed polynomial in $M+q$, so $\ls V_0\le\ls(M+q)+O(1)$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:main}]
+Suppose a mutual-visibility $q$-coloring exists. We show that $n<S_q$ for $M=D=q(q+1)$ in Lemma~\ref{lem:extract}. Otherwise restrict the coloring to the extracted coordinate face with all other coordinates zero. Every shortest path between vertices of this face stays in it, since it flips each differing coordinate exactly once and no other coordinate.
+
+Fix an initial segment of the extracted coordinates to one. Among the remaining coordinates, the layers of relative weights $0,\ldots,q$ are each monochromatic whenever at least $q$ coordinates remain. Indeed, deleting the $q$ largest selected coordinates erases all the variable choices in each of these layers. Two layers $a<b$ have the same color. No vertex of relative weight greater than $b$ can have that color. Such a vertex contains a vertex of layer $a$, and every shortest path between them passes through layer $b$.
+
+Fix the next $q+1$ coordinates to one. This eliminates the repeated color throughout the new face. We can repeat the argument $q$ times, leaving a nonempty face with no available color. Hence
+\[
+ L\le q+\ls(q(q+1)+q)+O(1)=q+\ls q+O(1).
+\]
+For $q\le L$ we may replace $\ls q$ by $\ls L$ on the right. For $q>L$ the desired lower bound already holds.
+\end{proof}
+
+\section{Parity tests on a fixed set of coordinates}\label{sec:test}
+All sums in this section are over $\F$. We seek a function on all subsets of the ground set of the form
+\begin{equation}\label{eq:F}
+ F(X)=\sum_{H\in\sub{X}{d}}c(H).
+\end{equation}
+The following observation allows us to choose the coefficients without specifying the kernel of a daisy.
+
+\begin{lemma}\label{lem:kernel}
+Let $\cF\subseteq\sub{W}{d}$ be a family in which every set $I\subseteq W$ of size less than $d$ is contained in an even number of members. For every $K$ disjoint from $W$,
+\[
+ \sum_{D\in\cF}F(K\cup D)=\sum_{D\in\cF}c(D).
+\]
+If the right side is nonzero, then $F$ is nonconstant on $\{K\cup D:D\in\cF\}$.
+\end{lemma}
+\begin{proof}
+In the expansion on the left, a term $c(H)$ with $H\subseteq K\cup W$ occurs once for each member containing $H\cap W$. All terms meeting $K$ therefore cancel. A term supported on $W$ occurs precisely when $H$ itself is a member. Taking $I=\varnothing$ shows that $|\cF|$ is even, which gives the last assertion.
+\end{proof}
+
+\subsection{A family of tests}
+Fix $t\ge1$. Let $B$ be the least power of two at least $2t-1$, and put $d=B+t$ and $N=2B-1$. Split an ordered set $W$ into consecutive intervals
+\[
+ P_0<A<M<T,\qquad |P_0|=B+2t-2,\quad |M|=N,\quad |T|=t,
+ \qquad |A|\ge 2t.
+\]
+Here $U<V$ means that every element of $U$ precedes every element of $V$. Let $P$ be $P_0$ together with the first $B-2t+1$ elements of $M$. Thus $|P|=|M|=N$ and $|P\cap M|<B$. The overlap reduces the number of coordinates needed. Every $B$-subset of $P$ still has at least $2t-1$ elements before $A$.
+
+For $S\in\sub{A}{t}$ pair its elements with those of $T$ in increasing order. A transversal takes exactly one point from each pair. Define
+\begin{equation}\label{eq:test}
+ \cF_S=\left\{H\cup Z:H\text{ is a transversal},\
+                    Z\in\sub{P}{B}\cup\sub{M}{B}\right\}.
+\end{equation}
+The two families of choices for $Z$ are disjoint.
+
+\begin{lemma}\label{lem:parity}
+Each $\cF_S$ satisfies the hypothesis of Lemma~\ref{lem:kernel}.
+\end{lemma}
+\begin{proof}
+It suffices to consider $I$ contained in some member. If $I$ misses a pair, switching that pair cancels all contributions in pairs. Otherwise $I$ specifies the transversal. Write $j=|I|-t<B$. For $j=0$ there are $2\binom{N}{B}$ completions. For $j>0$ count the completions in each of $P$ and $M$ separately. Each count is zero or $\binom{2B-1-j}{B-j}$, even in the latter case because
+\[
+ (1+x)^{2B-1-j}=(1+x^B)(1+x)^{B-1-j}\quad\text{in }\F[x]
+\]
+has zero coefficient at $x^{B-j}$. The same identity with $j=0$ shows that $\binom{N}{B}$ is odd.
+\end{proof}
+
+\subsection{Transferring information through windows}
+For an ordered set $D=\{z_1<\dots<z_d\}$ let $D[u]=\{z_{u+1},\dots,z_{u+t}\}$, where $0\le u<t$. Write $A^\circ$ for $A$ with its first $t$ points removed. The following is the main algebraic step.
+
+\begin{lemma}\label{lem:transfer}
+Suppose $f:\sub{W}{t}\to\F$ satisfies
+\[
+ \sum_{D\in\cF_S} f(D[u])=0
+ \quad\text{for all }S\in\sub{A}{t}\text{ and }0\le u<t .
+\]
+Then $f$ is constant on $\sub{A^\circ}{t}$.
+\end{lemma}
+\begin{proof}
+Write $U=H\cap S$. Every $U\subseteq S$ determines a unique transversal. When $Z\subseteq P$ the window ends no later than position $2t-1$, so it lies entirely in the part of $Z$ preceding $A$. For fixed $Z$ the $2^t$ choices of $U$ give zero in total. When $Z\subseteq M$ the ordered parts are $U,Z,H\cap T$, and the window never reaches $T$.
+
+Let $\pref_i$ and $\suf_i$ select the first and last $i$ elements, respectively, with the empty set used for $i=0$. For $X\in\sub{A}{j}$, $1\le j\le t$, put
+\[
+ g_j(X)=\sum_{Z\in\sub{M}{B}}f\bigl(X\cup\pref_{t-j}(Z)\bigr).
+\]
+For $v=|U|\le u$ the sum over $Z\in\sub{M}{B}$ depends only on $v,u$. For $v>u$ it is
+\begin{equation}\label{eq:suffix}
+ g_{v-u}\bigl(\suf_{v-u}(U)\bigr).
+\end{equation}
+
+We prove by induction on $j$ that $g_j$ is constant on $\sub{A^\circ}{j}$. Given $X$ in this family, set $u=t-j$ and form $S$ by adjoining the first $u$ points of $A$ to $X$. The term $U=S$ gives $g_j(X)$. For a proper subset $U$ with $v>u$, the suffix in \eqref{eq:suffix} lies in $X$, since at most $u$ points of $U$ precede $X$. Its size is less than $j$. By induction this contribution depends only on $v,u$, and for $j=1$ there are no such proper subsets. There are $\binom{t}{v}$ subsets of each size, so the vanishing test determines $g_j(X)$ independently of $X$. Finally $g_t(X)=\binom{N}{B}f(X)=f(X)$.
+\end{proof}
+
+A \emph{record} $R(D)$ is a label assigned to an ordered sample $D$. For now assume that $R(D)$ determines $R(D[u])$ for every allowed $u$, via maps independent of $D$. Denote by $e_\alpha$ the standard basis vector indexed by a label $\alpha$.
+
+\begin{corollary}\label{cor:rank}
+If the $t$-subsets of $A^\circ$ have $K$ distinct records, then the rows
+\[
+ v_S=\sum_{D\in\cF_S}e_{R(D)},\qquad S\in\sub{A}{t},
+\]
+have rank $\rho\ge (K-1)/t$ over $\F$.
+\end{corollary}
+\begin{proof}
+Assign arbitrary bits to the $K$ records and zero to other $t$-records, obtaining a $K$-dimensional space of functions $f$. For fixed $u$, the tests in Lemma~\ref{lem:transfer} factor through the matrix with rows $v_S$. Indeed, a bit assigned to a window record pulls back to a bit on each $d$-record. The stacked tests have rank at most $t\rho$, and their common kernel has dimension at most one by the lemma.
+\end{proof}
+
+\section{Records of iterated binary differences}\label{sec:record}
+Use addresses $0,\dots,n-1$. For distinct $x,y$ write $\delta(x,y)$ for the highest bit at which their binary expansions differ, numbering bits from zero. For $D=\{x_1<\dots<x_v\}$ let $U(D)$ be the increasing list of distinct values among $\delta(x_i,x_{i+1})$, viewed also as a set. Take $U(D)=\varnothing$ for $v\le1$. Record the word of ranks of the adjacent differences in $U(D)$, retaining repetitions in the word.
+
+Starting from $D$, perform $L=\ls n$ such steps, each time replacing the sample by $U(D)$. The record $R(D)$ consists of the initial size, the successive rank words and the final set of addresses. The domain sizes satisfy $n_0=n$ and $n_{i+1}=\max\{1,\lceil\log n_i\rceil\}$. Since $n_i\le T_{L-i}$ for $0\le i\le L$, the last domain has size one.
+
+\begin{lemma}\label{lem:recover}
+The record of a sample determines the record of any subsample specified by its positions. One may also restrict to prescribed positions at any intermediate step and recover the remaining steps. For a sample of size $m$, the record can be encoded in $O((L+1)m\log(m+2))$ bits.
+\end{lemma}
+\begin{proof}
+For $i<j$,
+\[
+ \delta(x_i,x_j)=\max_{i\le h<j}\delta(x_h,x_{h+1}).
+\]
+Above the highest bit where the endpoints differ all entries of this interval agree. At that bit the ordered list changes from zero to one exactly once. Thus interval maxima of the rank word give the ranks of the new adjacent differences in the full output. Sorting and removing duplicates gives the positions to keep in that output, and renumbering gives the restricted word. Repeating proves both recovery statements. Each of the $L$ words has length at most $m$ and letters at most $m$. Storing the lengths, the initial size and the final empty set or singleton gives the stated bound.
+\end{proof}
+
+\begin{lemma}\label{lem:growth}
+For sufficiently large $L$, put
+\[
+ k=\lceil\log L\rceil,\qquad b=\lfloor L/k^2\rfloor,\qquad
+ w=(k+4)(b+4),\qquad t_0=L+w,\quad m_0=L+2w .
+\]
+In every $m_0$-element set the $t_0$-subsets have at least $L/(10k^3)$ different records.
+\end{lemma}
+\begin{proof}
+We construct a collection of equally sized samples and then pad them to size $t_0$. All decisions about where to work are made on the full list of candidates, independently of the choices that distinguish the samples.
+
+At the current step write a sign at every consecutive triple $x<y<z$ according as $\delta(x,y)<\delta(y,z)$ or the reverse. Equality would force the same bit of $y$ to be both one and zero. Call four consecutive points a \emph{turn} if their two signs differ. The following rules are applied in the order given.
+
+\paragraph{No turn.}
+The adjacent differences are strictly monotone. In the increasing case require the leftmost point to be selected, remove it from the working list and replace each remaining point by its difference with that endpoint. In the decreasing case do the same with the rightmost point. Pass to the next step with the new addresses in increasing order. The interval maximum formula shows that for \emph{any} selection of remaining points, the output of $U$ on those points together with the endpoint is exactly the set of their new addresses. The replacement is injective and preserves order in the increasing case and reverses it in the decreasing case.
+
+\paragraph{Many disjoint turns.}
+If there are $k$ disjoint turns, choose the first three or the last three points of each independently and stop. Their signs distinguish $2^k$ outcomes.
+
+\paragraph{An interior turn.}
+Otherwise, suppose some turn starting at position $i$ has at least $b$ points on each side. Select a consecutive interval of length $b+4$ starting at any of $i-b,\dots,i$ and stop. There are at most $4(k-1)$ turn starts in the full list. Indeed, greedily taking the leftmost available turn rules out at most four starts at a time. Each selected interval contains the given turn. For a fixed sign word, the first turn has a fixed relative position. Distinct starts giving this word therefore yield distinct turn starts in the full list. This gives at least
+\[
+ \frac{b+1}{4(k-1)}\ \ge\ \frac{L}{10k^3}
+\]
+different words for large $L$.
+
+\paragraph{Only end turns remain.}
+Choose a turn and cut off this turn together with everything on its shorter side, removing at most $b+4$ candidates. Select either its first three or its last three points. Continue on the remaining interval at the same step, stopping as soon as $k$ such cuts have been made. These $k$ choices alone give $2^k$ outcomes.
+
+\paragraph{Termination and decoding.}
+There can be at most $L$ passes to the next step and at most $k$ end cuts. After that many operations the number of remaining candidates would still be at least
+\[
+ m_0-L-k(b+4)>4.
+\]
+Thus the procedure must stop before reaching the one-element domain. In particular, the sign comparisons are always available when needed.
+
+At all times the working list corresponds monotonically, in one of the two directions, to a consecutive interval of original positions. This follows because only end segments are removed and each change of addresses is a monotone injection. Reserve each required endpoint, each entire cut segment, and the final disjoint turns or the union of the sliding intervals, as applicable. These are disjoint intervals in the original order, each containing a fixed number of selected points. If $a$ endpoints were required, the total number of reserved positions is at most
+\[
+ a+k(b+4)+\max\{4k,2b+4\}\le a+w .
+\]
+The common number $v$ of selected points satisfies $a\le v\le a+w\le t_0$. At most $w=m_0-t_0$ reserved points are unused, so we can add the same $t_0-v$ points outside the reserved intervals to every sample.
+
+The added points have fixed ranks and may be removed by Lemma~\ref{lem:recover}. At an end cut the three selected points occupy the appropriate end of the current sample. Read their sign and restrict to the remaining positions before continuing. At a required endpoint apply $U$ to the current sample including that endpoint. The no-turn rule identifies the result with the selected points of the next list in their new order. At termination the final triples or the interval word can be read at known positions. Thus the distinctions counted above are distinctions between the original records. Since $2^k\ge L$, this proves the lemma.
+\end{proof}
+
+\section{Choosing the coefficients and coloring the cube}
+\begin{proposition}\label{prop:binary}
+For every sufficiently large $n$ there is an integer $p\ge3$ with $p\le(48+o(1))L$ and a binary function on $Q_n$ that is nonconstant on the middle layer of every $2p$-dimensional coordinate face.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:growth} and set $t=4t_0$, $|A^\circ|=4m_0$. With the parameters of Section~\ref{sec:test}, the size of the ordered support is
+\[
+ m=|P_0|+|A|+|M|+|T|=3B+4t-3+4m_0 .
+\]
+For each $m$-subset $W$ of the ground set use its increasing order to form the prescribed intervals and tests. Split $A^\circ$ into four successive blocks of $m_0$ elements. Choosing $t_0$ points in each block gives
+\[
+ K\ge \left(\frac{L}{10k^3}\right)^4
+\]
+distinct records, since the four records are recoverable at fixed positions. Corollary~\ref{cor:rank} gives rank at least $(K-1)/t=\Omega(L^3/k^{12})$ on each $W$.
+
+Assign independent uniform bits to all possible $d$-records, with $c(H)$ the bit assigned to $R(H)$. The probability that all the sums $\sum_{D\in\cF_S}c(D)$ on a fixed $W$ vanish is $2^{-\rho}$, where $\rho$ is the row rank on $W$. By Lemma~\ref{lem:recover}, two supports having the same record give exactly the same system of equations in the same bits. There are at most $2^{O(L^2\log L)}$ such systems because $m=O(L)$. As $L/k^{13}\to\infty$, the union bound gives one assignment with a nonzero test on every support.
+
+Let $F$ be given by \eqref{eq:F}. By Lemmas~\ref{lem:kernel} and \ref{lem:parity}, for every $W$ of size $m$ and every disjoint $K_0$, the values $F(K_0\cup D)$ for $D\in\sub{W}{d}$ are not all equal. Set
+\[
+ p=m-d=2B+3t-3+4m_0 .
+\]
+Here $p\ge d$. In any face with $2p$ free coordinates, fix $p-d$ of them to one. The other $p+d=m$ coordinates form $W$. The coordinates already fixed to one, including those outside the original face, form the kernel. Taking $d$ points in $W$ gives relative weight $p$ in the original face. Finally $B\le4t$, so
+\[
+ p\le 11t+4m_0-3=(48+o(1))L .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:main}]
+Color $X$ by $(|X|\bmod p,F(X))$ using Proposition~\ref{prop:binary}. We include the path argument to make the quantifiers explicit. Fix a forbidden color $(\lambda,c)$. For any $X,Y$ whose weights are both congruent to $\lambda$, we claim there is a shortest path avoiding the forbidden color internally, regardless of the two endpoint bits.
+
+Assume $|X|\le |Y|$ and induct on $h=(|Y|-|X|)/p$. All additions below use fresh elements of $Y\setminus X$ and all deletions use elements of $X\setminus Y$. Put $a=|X\setminus Y|$. For $h=0$ and $X\ne Y$, add once, perform $a-1$ addition-deletion pairs, then delete once. For $h=1$, add once, perform $a$ such pairs and add the remaining $p-1$ elements. The internal relative weights lie between $1$ and $p-1$ since $p\ge3$. Equal endpoints need no moves.
+
+For $h\ge2$ choose $2p$ elements of $Y\setminus X$ and take the face obtained by adding arbitrary subsets of them to $X$. Its middle layer contains $Z$ with $F(Z)\ne c$. The two new weight gaps are $p$ and $(h-1)p$, so induction applies to both parts. Since $X\cap Y\subseteq Z\subseteq X\cup Y$, their distances add to the original distance. The joining vertex avoids the forbidden color. This proves the claim and hence mutual visibility, using at most $2p$ colors.
+\end{proof}
+
+\section{Unrestricted kernels}
+\begin{proof}[Proof of Theorem~\ref{th:daisy}]
+For any $p\le s$, every $(r,m)$-daisy contains a $(p,2p)$-daisy. Move $r-p$ points of its petal universe into the kernel and take $2p$ further points as the new universe. This is possible because $r+p\le m$.
+
+Fix $\eta>0$ and let $h=\lfloor s/(48+\eta)\rfloor$. For $s$ sufficiently large, Proposition~\ref{prop:binary} with $n=T_h$ gives $p\le(48+\eta)h\le s$. A $(p,2p)$-daisy is exactly the middle layer of a $2p$-face. Hence $D_r(m;2)>T_h$ and $\ls D_r(m;2)\ge h+1$. Also $D_r(m;2)\ge m$. This proves the uniform lower bound.
+
+Taking complements in the whole ground set exchanges $(r,m)$- and $(m-r,m)$-daisies, with new kernel the complement of the old kernel and petal universe together. Thus it suffices to find a monochromatic $(s,m)$-daisy. Apply Lemma~\ref{lem:extract} with $q=2$, $D=h=s$ and $M=m$. The extracted $m$ points have all their $s$-subsets of one color, giving the empty-kernel case and the stated upper bound.
+\end{proof}
+
+\section{Further questions}
+The leading constants in Theorem~\ref{th:main} leave open whether $\ch(Q_n)/\ls n$ has a limit. In the upper bound the four blocks supply enough rank to dominate the logarithm of the number of possible systems of equations. A more precise count restricted to systems of small rank could reduce the number of blocks. For daisies the bounds control tower height when the petal size and its complement both grow. They do not settle the growth of $D_r(m;2)$ for fixed $r$ as $m$ tends to infinity.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{AL}
+M.~Axenovich and D.~Liu,
+Visibility in hypercubes,
+\emph{Graphs Combin.} \textbf{42} (2026), article 38.
+\DOI{10.1007/s00373-026-03025-9}.
+
+\bibitem{CFS}
+D.~Conlon, J.~Fox and B.~Sudakov,
+An improved bound for the stepping-up lemma,
+\emph{Discrete Appl. Math.} \textbf{161} (2013), 1191--1196.
+\href{https://arxiv.org/abs/0907.0283}{arXiv:0907.0283}.
+
+\bibitem{PRS}
+P.~Pudl\'ak, V.~R\"odl and M.~Sales,
+On the Ramsey numbers of daisies I,
+\emph{Combin. Probab. Comput.} \textbf{33} (2024), 795--806.
+\DOI{10.1017/S0963548324000221}.
+
+\bibitem{Sales}
+M.~Sales,
+On the Ramsey numbers of daisies II,
+\emph{Combin. Probab. Comput.} \textbf{33} (2024), 742--768.
+\DOI{10.1017/S0963548324000208}.
+\end{thebibliography}
+\endgroup
+\end{document}
